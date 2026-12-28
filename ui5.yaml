@@ -1,0 +1,23 @@
+specVersion: "3.0"
+type: application
+metadata:
+  name: leave.request
+framework:
+  name: OpenUI5
+  version: "1.136.0"
+  libraries:
+    - name: sap.ui.core
+    - name: sap.m
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: leave-api
+      afterMiddleware: compression
+---
+specVersion: "3.0"
+kind: extension
+type: server-middleware
+metadata:
+  name: leave-api
+middleware:
+  path: srv/ui5-middleware.js

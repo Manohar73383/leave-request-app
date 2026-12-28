@@ -1,0 +1,21 @@
+{
+  "name": "leave-request-app",
+  "version": "1.0.0",
+  "description": "Employee leave requests: SAPUI5 (OpenUI5) UI, Express REST API, SQL storage",
+  "main": "srv/server.js",
+  "scripts": {
+    "start": "ui5 serve --port 8080",
+    "api": "node srv/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.1.0"
+  }
+}

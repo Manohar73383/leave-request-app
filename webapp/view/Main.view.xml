@@ -1,0 +1,36 @@
+<mvc:View height="100%" controllerName="leave.request.controller.Main" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+  <Page title="Leave Requests">
+    <VBox class="sapUiSmallMargin">
+      <Label text="Employee" labelFor="employee"/>
+      <Input id="employee" value="{/form/employee}"/>
+      <Label text="From" labelFor="from"/>
+      <DatePicker id="from" value="{/form/from_date}" valueFormat="yyyy-MM-dd"/>
+      <Label text="To" labelFor="to"/>
+      <DatePicker id="to" value="{/form/to_date}" valueFormat="yyyy-MM-dd"/>
+      <Label text="Reason" labelFor="reason"/>
+      <Input id="reason" value="{/form/reason}"/>
+      <Button text="Submit" type="Emphasized" press=".onSubmit"/>
+    </VBox>
+    <Table items="{/leaves}" noDataText="No requests yet">
+      <columns>
+        <Column><Text text="Employee"/></Column>
+        <Column><Text text="Dates"/></Column>
+        <Column><Text text="Status"/></Column>
+        <Column><Text text="Action"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem>
+          <cells>
+            <ObjectIdentifier title="{employee}" text="{reason}"/>
+            <Text text="{from_date} to {to_date}"/>
+            <ObjectStatus text="{status}" state="{= ${status} === 'APPROVED' ? 'Success' : ${status} === 'REJECTED' ? 'Error' : 'Warning' }"/>
+            <HBox visible="{= ${status} === 'PENDING' }">
+              <Button icon="sap-icon://accept" tooltip="Approve" press=".onDecide('APPROVED', $event)"/>
+              <Button icon="sap-icon://decline" tooltip="Reject" press=".onDecide('REJECTED', $event)"/>
+            </HBox>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </Page>
+</mvc:View>
