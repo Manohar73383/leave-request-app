@@ -1,13 +1,18 @@
-<mvc:View controllerName="leave.request.controller.Apply" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+<mvc:View controllerName="leave.request.controller.Apply" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core">
   <Page title="Apply for leave">
     <VBox width="100%" class="sapUiSmallMargin">
       <VBox width="20rem">
+        <Label text="Leave type" labelFor="type"/>
+        <Select id="type" width="100%" selectedKey="{/form/leave_type}" items="{path: '/balances', templateShareable: false}">
+          <core:ListItem key="{type}" text="{label}" additionalText="{remaining} left"/>
+        </Select>
         <Label text="From" labelFor="from"/>
-        <DatePicker id="from" value="{/form/from_date}" valueFormat="yyyy-MM-dd"/>
+        <DatePicker id="from" value="{/form/from_date}" valueFormat="yyyy-MM-dd" change=".onFromChange"/>
         <Label text="To" labelFor="to"/>
         <DatePicker id="to" value="{/form/to_date}" valueFormat="yyyy-MM-dd"/>
         <Label text="Reason" labelFor="reason"/>
         <TextArea id="reason" value="{/form/reason}" width="100%" rows="3" maxLength="200"/>
+        <Text text="Balances shown are for {/year}. Weekends are counted as leave days." class="sapUiTinyMarginTop"/>
         <Button text="Submit" type="Emphasized" press=".onSubmit" class="sapUiSmallMarginTop"/>
       </VBox>
     </VBox>

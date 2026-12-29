@@ -26,6 +26,7 @@ sap.ui.define([
         this.getModel().setProperty("/route", route);
         if (route !== "login") {
           this.session.loadLeaves();
+          this.session.loadBalances();
         }
       }, this);
       router.initialize();

@@ -15,6 +15,7 @@
       </headerToolbar>
       <columns>
         <Column><Text text="Employee"/></Column>
+        <Column><Text text="Type"/></Column>
         <Column><Text text="Dates"/></Column>
         <Column><Text text="Status"/></Column>
         <Column visible="{= ${/user/role} === 'MANAGER' }"><Text text="Action"/></Column>
@@ -23,7 +24,8 @@
         <ColumnListItem>
           <cells>
             <ObjectIdentifier title="{employee}" text="{reason}"/>
-            <Text text="{from_date} to {to_date}"/>
+            <Text text="{leave_type}"/>
+            <Text text="{from_date} to {to_date} ({days} days)"/>
             <ObjectStatus text="{status}" state="{= ${status} === 'APPROVED' ? 'Success' : ${status} === 'REJECTED' ? 'Error' : 'Warning' }"/>
             <HBox visible="{= ${status} === 'PENDING' &amp;&amp; ${user_id} !== ${/user/id} }">
               <Button icon="sap-icon://accept" type="Accept" tooltip="Approve" press=".onDecide('APPROVED', $event)" class="sapUiTinyMarginEnd"/>

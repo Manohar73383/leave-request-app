@@ -1,5 +1,6 @@
 const express = require("express");
 const { createAuth } = require("./auth");
+const { LEAVE_TYPES, getBalances } = require("./leaveTypes");
 
 const isDate = (s) =>
   typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
@@ -7,7 +8,8 @@ const isDate = (s) =>
 const isText = (s) => typeof s === "string" && s.trim().length > 0 && s.length <= 200;
 
 const SELECT_LEAVES = `SELECT leave_request.id, leave_request.user_id, user.name AS employee,
-  from_date, to_date, reason, status
+  from_date, to_date, reason, status, leave_type,
+  CAST(julianday(to_date) - julianday(from_date) + 1 AS INTEGER) AS days
   FROM leave_request JOIN user ON user.id = leave_request.user_id`;
 
 function createRouter(db) {
@@ -28,13 +30,24 @@ function createRouter(db) {
     res.json(rows);
   });
 
+  router.get("/balances", (req, res) => {
+    const year = Number(req.query.year) || new Date().getFullYear();
+    res.json(getBalances(db, req.user.id, year));
+  });
+
   router.post("/leaves", (req, res) => {
-    const { from_date, to_date, reason } = req.body || {};
+    const { from_date, to_date, reason, leave_type } = req.body || {};
     if (!isText(reason) || !isDate(from_date) || !isDate(to_date)) {
       return res.status(400).json({ error: "Enter a reason and valid from and to dates" });
     }
     if (to_date < from_date) {
       return res.status(400).json({ error: "To date must not be before from date" });
+    }
+    if (!LEAVE_TYPES.some((leave) => leave.type === leave_type)) {
+      return res.status(400).json({ error: "Choose a leave type" });
+    }
+    if (from_date.slice(0, 4) !== to_date.slice(0, 4)) {
+      return res.status(400).json({ error: "Apply separately for each calendar year" });
     }
     const overlap = db.prepare(
       `SELECT id FROM leave_request
@@ -43,9 +56,15 @@ function createRouter(db) {
     if (overlap) {
       return res.status(409).json({ error: "Dates overlap an existing request" });
     }
+    const days = (Date.parse(to_date) - Date.parse(from_date)) / 86400000 + 1;
+    const balance = getBalances(db, req.user.id, from_date.slice(0, 4))
+      .find((leave) => leave.type === leave_type);
+    if (days > balance.remaining) {
+      return res.status(409).json({ error: `Only ${balance.remaining} days of ${balance.label} left` });
+    }
     const { lastInsertRowid } = db.prepare(
-      "INSERT INTO leave_request (user_id, from_date, to_date, reason) VALUES (?, ?, ?, ?)"
-    ).run(req.user.id, from_date, to_date, reason.trim());
+      "INSERT INTO leave_request (user_id, from_date, to_date, reason, leave_type) VALUES (?, ?, ?, ?, ?)"
+    ).run(req.user.id, from_date, to_date, reason.trim(), leave_type);
     res.status(201).json(findLeave(lastInsertRowid));
   });
 

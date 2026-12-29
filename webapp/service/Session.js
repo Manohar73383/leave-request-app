@@ -2,7 +2,9 @@ sap.ui.define(["sap/ui/base/Object", "sap/m/MessageToast"], function (BaseObject
   "use strict";
 
   const emptyState = () => ({
-    route: "login", login: {}, user: {}, form: {}, leaves: [],
+    route: "login", login: {}, user: {}, form: { leave_type: "CASUAL" }, leaves: [],
+    balances: [], year: String(new Date().getFullYear()),
+    years: [0, 1].map((offset) => ({ year: String(new Date().getFullYear() + offset) })),
     counts: { PENDING: 0, APPROVED: 0, REJECTED: 0 }
   });
 
@@ -35,6 +37,14 @@ sap.ui.define(["sap/ui/base/Object", "sap/m/MessageToast"], function (BaseObject
       await this.send("api/logout", "POST");
       this.reset();
       this._component.getRouter().navTo("login");
+    },
+
+    loadBalances: async function () {
+      const model = this._component.getModel();
+      const balances = await this.send("api/balances?year=" + model.getProperty("/year"), "GET");
+      if (balances) {
+        model.setProperty("/balances", balances);
+      }
     },
 
     loadLeaves: async function () {

@@ -14,7 +14,7 @@ const call = (path, method = "GET", body, token) =>
   });
 const login = async (username) =>
   (await (await call("/login", "POST", { username, password: "demo123" })).json()).token;
-const leave = { from_date: "2027-01-10", to_date: "2027-01-12", reason: "Family function" };
+const leave = { from_date: "2027-01-10", to_date: "2027-01-12", reason: "Family function", leave_type: "CASUAL" };
 
 before(async () => {
   const app = express();
@@ -67,4 +67,29 @@ test("a manager cannot approve their own request", async () => {
 test("logout ends the session", async () => {
   assert.strictEqual((await call("/logout", "POST", null, ravi)).status, 200);
   assert.strictEqual((await call("/leaves", "GET", null, ravi)).status, 401);
+});
+
+test("balances count pending and approved days", async () => {
+  const [casual] = await (await call("/balances?year=2027", "GET", null, asha)).json();
+  assert.deepStrictEqual([casual.used, casual.remaining], [3, 9]);
+});
+
+test("refuses more days than the balance, and unknown types", async () => {
+  const long = { ...leave, from_date: "2027-03-01", to_date: "2027-03-10" };
+  assert.strictEqual((await call("/leaves", "POST", long, asha)).status, 409);
+  assert.strictEqual((await call("/leaves", "POST", { ...long, leave_type: "HOLIDAY" }, asha)).status, 400);
+  assert.strictEqual((await call("/leaves", "POST", { ...long, leave_type: "EARNED" }, asha)).status, 201);
+});
+
+test("a rejected request gives the days back", async () => {
+  const request = { from_date: "2027-05-01", to_date: "2027-05-04", reason: "Fever", leave_type: "SICK" };
+  const { id } = await (await call("/leaves", "POST", request, asha)).json();
+  await call(`/leaves/${id}`, "PATCH", { status: "REJECTED" }, meera);
+  const balances = await (await call("/balances?year=2027", "GET", null, asha)).json();
+  assert.strictEqual(balances.find((b) => b.type === "SICK").remaining, 10);
+});
+
+test("one request cannot cross two years", async () => {
+  const request = { ...leave, from_date: "2027-12-30", to_date: "2028-01-02" };
+  assert.strictEqual((await call("/leaves", "POST", request, asha)).status, 400);
 });

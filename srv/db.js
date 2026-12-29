@@ -31,9 +31,15 @@ function createDb(file = ":memory:") {
       from_date TEXT NOT NULL,
       to_date TEXT NOT NULL,
       reason TEXT NOT NULL,
+      leave_type TEXT NOT NULL DEFAULT 'CASUAL',
       status TEXT NOT NULL DEFAULT 'PENDING'
     );
   `);
+  // Databases created before leave types existed get the new column.
+  const columns = db.prepare("PRAGMA table_info(leave_request)").all();
+  if (!columns.some((column) => column.name === "leave_type")) {
+    db.exec("ALTER TABLE leave_request ADD COLUMN leave_type TEXT NOT NULL DEFAULT 'CASUAL'");
+  }
   const insert = db.prepare(
     "INSERT OR IGNORE INTO user (username, name, role, password_hash) VALUES (?, ?, ?, ?)"
   );

@@ -1,4 +1,4 @@
-<mvc:View controllerName="leave.request.controller.Home" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+<mvc:View controllerName="leave.request.controller.Home" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core">
   <Page title="Welcome, {/user/name}">
     <FlexBox wrap="Wrap" class="sapUiSmallMargin">
       <GenericTile header="Pending" subheader="Waiting for a decision" press=".onOpenRequests" class="sapUiTinyMargin">
@@ -11,6 +11,34 @@
         <TileContent><NumericContent value="{/counts/REJECTED}" valueColor="Error" icon="sap-icon://decline" withMargin="false"/></TileContent>
       </GenericTile>
     </FlexBox>
+    <Table items="{/balances}" class="sapUiSmallMarginBottom">
+      <headerToolbar>
+        <Toolbar>
+          <Title text="My leave balance"/>
+          <ToolbarSpacer/>
+          <Label text="Year" labelFor="year"/>
+          <Select id="year" selectedKey="{/year}" change=".onYearChange" items="{path: '/years', templateShareable: false}">
+            <core:Item key="{year}" text="{year}"/>
+          </Select>
+        </Toolbar>
+      </headerToolbar>
+      <columns>
+        <Column><Text text="Leave type"/></Column>
+        <Column><Text text="Total"/></Column>
+        <Column><Text text="Used or pending"/></Column>
+        <Column><Text text="Remaining"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{label}"/>
+            <Text text="{total}"/>
+            <Text text="{used}"/>
+            <ObjectNumber number="{remaining}" unit="days"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
     <Button text="Apply for leave" type="Emphasized" icon="sap-icon://add" press=".onOpenApply" class="sapUiSmallMarginBegin"/>
   </Page>
 </mvc:View>
