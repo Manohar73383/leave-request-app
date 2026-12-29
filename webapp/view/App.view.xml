@@ -17,6 +17,7 @@
           <tnt:NavigationListItem key="apply" text="Apply for leave" icon="sap-icon://add-calendar"/>
           <tnt:NavigationListItem key="dashboard" text="Dashboard" icon="sap-icon://bar-chart" visible="{= ${/user/role} === 'MANAGER' }"/>
           <tnt:NavigationListItem key="requests" text="Requests" icon="sap-icon://activity-items"/>
+          <tnt:NavigationListItem key="expenses" text="Expense claims" icon="sap-icon://money-bills"/>
         </tnt:NavigationList>
       </tnt:SideNavigation>
     </tnt:sideContent>

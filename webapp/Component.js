@@ -31,6 +31,9 @@ sap.ui.define([
         if (route !== "login") {
           this.session.loadLeaves();
           this.session.loadBalances();
+          if (route === "expenses") {
+            this.session.loadExpenses();
+          }
           if (route === "dashboard") {
             this.session.loadDashboard();
           }

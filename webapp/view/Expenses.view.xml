@@ -1,0 +1,53 @@
+<mvc:View controllerName="leave.request.controller.Expenses" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core">
+  <Page title="Expense claims">
+    <Panel headerText="New claim" class="sapUiSmallMarginBottom">
+      <FlexBox wrap="Wrap" alignItems="End">
+        <VBox class="sapUiSmallMarginEnd">
+          <Label text="Date" labelFor="date"/>
+          <DatePicker id="date" value="{/expense/expense_date}" valueFormat="yyyy-MM-dd" width="11rem"/>
+        </VBox>
+        <VBox class="sapUiSmallMarginEnd">
+          <Label text="Category" labelFor="category"/>
+          <Select id="category" selectedKey="{/expense/category}" width="10rem">
+            <core:ListItem key="TRAVEL" text="Travel"/>
+            <core:ListItem key="FOOD" text="Food"/>
+            <core:ListItem key="EQUIPMENT" text="Equipment"/>
+            <core:ListItem key="OTHER" text="Other"/>
+          </Select>
+        </VBox>
+        <VBox class="sapUiSmallMarginEnd">
+          <Label text="Amount (INR)" labelFor="amount"/>
+          <Input id="amount" type="Number" value="{/expense/amount}" width="9rem"/>
+        </VBox>
+        <VBox class="sapUiSmallMarginEnd">
+          <Label text="Description" labelFor="description"/>
+          <Input id="description" value="{/expense/description}" width="16rem" maxLength="200"/>
+        </VBox>
+        <Button text="Submit claim" type="Emphasized" press=".onSubmit"/>
+      </FlexBox>
+    </Panel>
+    <Table items="{/expenses}" noDataText="No claims yet">
+      <columns>
+        <Column><Text text="Employee"/></Column>
+        <Column><Text text="Date"/></Column>
+        <Column><Text text="Amount"/></Column>
+        <Column><Text text="Status"/></Column>
+        <Column visible="{= ${/user/role} === 'MANAGER' }"><Text text="Action"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem>
+          <cells>
+            <ObjectIdentifier title="{employee}" text="{category}: {description}"/>
+            <Text text="{expense_date}"/>
+            <ObjectNumber number="{path: 'amount', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}" unit="INR"/>
+            <ObjectStatus text="{status}" state="{= ${status} === 'APPROVED' ? 'Success' : ${status} === 'REJECTED' ? 'Error' : 'Warning' }"/>
+            <HBox visible="{= ${status} === 'PENDING' &amp;&amp; ${user_id} !== ${/user/id} }">
+              <Button icon="sap-icon://accept" type="Accept" tooltip="Approve" press=".onDecide('APPROVED', $event)" class="sapUiTinyMarginEnd"/>
+              <Button icon="sap-icon://decline" type="Reject" tooltip="Reject" press=".onDecide('REJECTED', $event)"/>
+            </HBox>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </Page>
+</mvc:View>

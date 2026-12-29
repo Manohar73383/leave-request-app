@@ -34,6 +34,15 @@ function createDb(file = ":memory:") {
       leave_type TEXT NOT NULL DEFAULT 'CASUAL',
       status TEXT NOT NULL DEFAULT 'PENDING'
     );
+    CREATE TABLE IF NOT EXISTS expense (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES user(id),
+      expense_date TEXT NOT NULL,
+      category TEXT NOT NULL,
+      amount_paise INTEGER NOT NULL,
+      description TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'PENDING'
+    );
   `);
   // Databases created before leave types existed get the new column.
   const columns = db.prepare("PRAGMA table_info(leave_request)").all();

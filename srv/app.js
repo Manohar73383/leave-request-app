@@ -1,12 +1,9 @@
 const express = require("express");
 const { getDashboard } = require("./dashboard");
+const { createExpenseRouter } = require("./expenses");
+const { isDate, isText } = require("./validate");
 const { createAuth } = require("./auth");
 const { LEAVE_TYPES, getBalances } = require("./leaveTypes");
-
-const isDate = (s) =>
-  typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
-  !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
-const isText = (s) => typeof s === "string" && s.trim().length > 0 && s.length <= 200;
 
 const SELECT_LEAVES = `SELECT leave_request.id, leave_request.user_id, user.name AS employee,
   from_date, to_date, reason, status, leave_type,
@@ -19,6 +16,7 @@ function createRouter(db) {
   router.use(express.json());
   router.use(auth.router);
   router.use(auth.requireUser);
+  router.use(createExpenseRouter(db));
 
   const findLeave = (id) => db.prepare(`${SELECT_LEAVES} WHERE leave_request.id = ?`).get(id);
 

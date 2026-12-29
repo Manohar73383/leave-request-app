@@ -54,6 +54,11 @@
           "name": "dashboard",
           "pattern": "dashboard",
           "target": "dashboard"
+        },
+        {
+          "name": "expenses",
+          "pattern": "expenses",
+          "target": "expenses"
         }
       ],
       "targets": {
@@ -76,6 +81,10 @@
         "dashboard": {
           "name": "Dashboard",
           "id": "dashboard"
+        },
+        "expenses": {
+          "name": "Expenses",
+          "id": "expenses"
         }
       }
     }

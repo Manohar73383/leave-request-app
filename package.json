@@ -1,15 +1,16 @@
 {
-  "name": "leave-request-app",
+  "name": "employee-self-service-portal",
   "version": "1.0.0",
-  "description": "Employee leave requests: SAPUI5 (OpenUI5) UI, Express REST API, SQL storage",
+  "description": "Employee self-service portal: SAPUI5 (OpenUI5) UI, Express REST API, SQL storage",
   "main": "srv/server.js",
   "scripts": {
     "start": "ui5 serve --port 8080",
     "api": "node srv/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build": "ui5 build --all --clean-dest"
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.13 <23"
   },
   "license": "MIT",
   "dependencies": {
