@@ -26,7 +26,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:8080/index.html
+There is no online demo yet. After `npm start`, open `http://localhost:8080/index.html` on the computer running the app.
 
 Demo accounts (password `demo123`):
 
