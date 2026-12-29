@@ -93,3 +93,11 @@ test("one request cannot cross two years", async () => {
   const request = { ...leave, from_date: "2027-12-30", to_date: "2028-01-02" };
   assert.strictEqual((await call("/leaves", "POST", request, asha)).status, 400);
 });
+
+test("only a manager gets the dashboard, with totals", async () => {
+  assert.strictEqual((await call("/dashboard?year=2027", "GET", null, asha)).status, 403);
+  const data = await (await call("/dashboard?year=2027", "GET", null, meera)).json();
+  assert.strictEqual(data.byType.find((row) => row.label === "Casual leave").value, 3);
+  assert.deepStrictEqual(data.byEmployee.map((row) => [row.label, row.value]), [["Asha", 3]]);
+  assert.strictEqual(data.byStatus.find((row) => row.label === "Rejected").value, 1);
+});

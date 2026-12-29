@@ -15,6 +15,7 @@
         <tnt:NavigationList>
           <tnt:NavigationListItem key="home" text="Home" icon="sap-icon://home"/>
           <tnt:NavigationListItem key="apply" text="Apply for leave" icon="sap-icon://add-calendar"/>
+          <tnt:NavigationListItem key="dashboard" text="Dashboard" icon="sap-icon://bar-chart" visible="{= ${/user/role} === 'MANAGER' }"/>
           <tnt:NavigationListItem key="requests" text="Requests" icon="sap-icon://activity-items"/>
         </tnt:NavigationList>
       </tnt:SideNavigation>

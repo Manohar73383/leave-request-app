@@ -3,7 +3,7 @@ sap.ui.define(["sap/ui/base/Object", "sap/m/MessageToast"], function (BaseObject
 
   const emptyState = () => ({
     route: "login", login: {}, user: {}, form: { leave_type: "CASUAL" }, leaves: [],
-    balances: [], year: String(new Date().getFullYear()),
+    balances: [], dashboard: {}, year: String(new Date().getFullYear()),
     years: [0, 1].map((offset) => ({ year: String(new Date().getFullYear() + offset) })),
     counts: { PENDING: 0, APPROVED: 0, REJECTED: 0 }
   });
@@ -44,6 +44,14 @@ sap.ui.define(["sap/ui/base/Object", "sap/m/MessageToast"], function (BaseObject
       const balances = await this.send("api/balances?year=" + model.getProperty("/year"), "GET");
       if (balances) {
         model.setProperty("/balances", balances);
+      }
+    },
+
+    loadDashboard: async function () {
+      const model = this._component.getModel();
+      const dashboard = await this.send("api/dashboard?year=" + model.getProperty("/year"), "GET");
+      if (dashboard) {
+        model.setProperty("/dashboard", dashboard);
       }
     },
 

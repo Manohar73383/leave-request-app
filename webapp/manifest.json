@@ -1,9 +1,25 @@
 {
   "_version": "1.60.0",
-  "sap.app": { "id": "leave.request", "type": "application", "title": "Employee Self-Service Portal", "applicationVersion": { "version": "1.0.0" } },
+  "sap.app": {
+    "id": "leave.request",
+    "type": "application",
+    "title": "Employee Self-Service Portal",
+    "applicationVersion": {
+      "version": "1.0.0"
+    }
+  },
   "sap.ui5": {
-    "dependencies": { "libs": { "sap.m": {}, "sap.tnt": {} } },
-    "rootView": { "viewName": "leave.request.view.App", "type": "XML", "id": "root" },
+    "dependencies": {
+      "libs": {
+        "sap.m": {},
+        "sap.tnt": {}
+      }
+    },
+    "rootView": {
+      "viewName": "leave.request.view.App",
+      "type": "XML",
+      "id": "root"
+    },
     "routing": {
       "config": {
         "routerClass": "sap.m.routing.Router",
@@ -14,16 +30,53 @@
         "controlAggregation": "pages"
       },
       "routes": [
-        { "name": "login", "pattern": "", "target": "login" },
-        { "name": "home", "pattern": "home", "target": "home" },
-        { "name": "apply", "pattern": "apply", "target": "apply" },
-        { "name": "requests", "pattern": "requests", "target": "requests" }
+        {
+          "name": "login",
+          "pattern": "",
+          "target": "login"
+        },
+        {
+          "name": "home",
+          "pattern": "home",
+          "target": "home"
+        },
+        {
+          "name": "apply",
+          "pattern": "apply",
+          "target": "apply"
+        },
+        {
+          "name": "requests",
+          "pattern": "requests",
+          "target": "requests"
+        },
+        {
+          "name": "dashboard",
+          "pattern": "dashboard",
+          "target": "dashboard"
+        }
       ],
       "targets": {
-        "login": { "name": "Login", "id": "login" },
-        "home": { "name": "Home", "id": "home" },
-        "apply": { "name": "Apply", "id": "apply" },
-        "requests": { "name": "Requests", "id": "requests" }
+        "login": {
+          "name": "Login",
+          "id": "login"
+        },
+        "home": {
+          "name": "Home",
+          "id": "home"
+        },
+        "apply": {
+          "name": "Apply",
+          "id": "apply"
+        },
+        "requests": {
+          "name": "Requests",
+          "id": "requests"
+        },
+        "dashboard": {
+          "name": "Dashboard",
+          "id": "dashboard"
+        }
       }
     }
   }

@@ -1,4 +1,5 @@
 const express = require("express");
+const { getDashboard } = require("./dashboard");
 const { createAuth } = require("./auth");
 const { LEAVE_TYPES, getBalances } = require("./leaveTypes");
 
@@ -33,6 +34,13 @@ function createRouter(db) {
   router.get("/balances", (req, res) => {
     const year = Number(req.query.year) || new Date().getFullYear();
     res.json(getBalances(db, req.user.id, year));
+  });
+
+  router.get("/dashboard", (req, res) => {
+    if (req.user.role !== "MANAGER") {
+      return res.status(403).json({ error: "Only a manager can open the dashboard" });
+    }
+    res.json(getDashboard(db, Number(req.query.year) || new Date().getFullYear()));
   });
 
   router.post("/leaves", (req, res) => {

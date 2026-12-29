@@ -23,10 +23,17 @@ sap.ui.define([
           setTimeout(function () { router.navTo("login", {}, true); });
           return;
         }
+        if (route === "dashboard" && this.getModel().getProperty("/user/role") !== "MANAGER") {
+          setTimeout(function () { router.navTo("home", {}, true); });
+          return;
+        }
         this.getModel().setProperty("/route", route);
         if (route !== "login") {
           this.session.loadLeaves();
           this.session.loadBalances();
+          if (route === "dashboard") {
+            this.session.loadDashboard();
+          }
         }
       }, this);
       router.initialize();

@@ -1,0 +1,45 @@
+<mvc:View controllerName="leave.request.controller.Dashboard" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core">
+  <Page title="Manager dashboard">
+    <headerContent>
+      <Label text="Year" labelFor="year"/>
+      <Select id="year" selectedKey="{/year}" change=".onYearChange" items="{path: '/years', templateShareable: false}">
+        <core:Item key="{year}" text="{year}"/>
+      </Select>
+    </headerContent>
+    <VBox class="sapUiSmallMargin">
+      <Panel headerText="Requests by status" class="sapUiSmallMarginBottom">
+        <List items="{path: '/dashboard/byStatus', templateShareable: false}" noDataText="No data for this year" showSeparators="None">
+          <CustomListItem>
+            <HBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+              <Text text="{label}" width="9rem"/>
+              <ProgressIndicator percentValue="{percent}" showValue="false" displayAnimation="false" state="{state}" width="20rem" height="1rem" tooltip="{label}: {value}" class="sapUiSmallMarginEnd"/>
+              <Text text="{value}"/>
+            </HBox>
+          </CustomListItem>
+        </List>
+      </Panel>
+      <Panel headerText="Approved days by leave type" class="sapUiSmallMarginBottom">
+        <List items="{path: '/dashboard/byType', templateShareable: false}" noDataText="No data for this year" showSeparators="None">
+          <CustomListItem>
+            <HBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+              <Text text="{label}" width="9rem"/>
+              <ProgressIndicator percentValue="{percent}" showValue="false" displayAnimation="false" state="None" width="20rem" height="1rem" tooltip="{label}: {value} days" class="sapUiSmallMarginEnd"/>
+              <Text text="{value} days"/>
+            </HBox>
+          </CustomListItem>
+        </List>
+      </Panel>
+      <Panel headerText="Approved days by employee" class="sapUiSmallMarginBottom">
+        <List items="{path: '/dashboard/byEmployee', templateShareable: false}" noDataText="No data for this year" showSeparators="None">
+          <CustomListItem>
+            <HBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+              <Text text="{label}" width="9rem"/>
+              <ProgressIndicator percentValue="{percent}" showValue="false" displayAnimation="false" state="None" width="20rem" height="1rem" tooltip="{label}: {value} days" class="sapUiSmallMarginEnd"/>
+              <Text text="{value} days"/>
+            </HBox>
+          </CustomListItem>
+        </List>
+      </Panel>
+    </VBox>
+  </Page>
+</mvc:View>

@@ -8,6 +8,8 @@ Employees apply for leave and a manager approves or rejects it.
 
 ![Manager view](screenshot.png)
 
+![Manager dashboard](dashboard.png)
+
 ## Features
 
 - Side menu with Home, Apply and Requests pages (UI5 routing)
@@ -16,6 +18,7 @@ Employees apply for leave and a manager approves or rejects it.
 - Employees see only their own requests
 - Managers see all requests and approve or reject them, but never their own
 - Overlapping requests are refused
+- Manager dashboard with bar charts by status, leave type and employee
 - Casual, sick and earned leave with yearly balances; requests above the balance are refused
 
 ## Run
@@ -50,6 +53,7 @@ All routes except login need an `Authorization: Bearer <token>` header.
 | POST | `/api/login` | Get a token |
 | POST | `/api/logout` | End the session |
 | GET | `/api/balances?year=2027` | My leave balances |
+| GET | `/api/dashboard?year=2027` | Totals for charts (manager) |
 | GET | `/api/leaves` | List requests |
 | POST | `/api/leaves` | Apply for leave |
 | PATCH | `/api/leaves/:id` | Approve or reject (manager) |
@@ -65,6 +69,6 @@ All routes except login need an `Authorization: Bearer <token>` header.
 - [x] Login and roles
 - [x] Side menu and multiple pages
 - [x] Leave types and balances
-- [ ] Manager dashboard
+- [x] Manager dashboard
 - [ ] Expense claims
 - [ ] Online demo
