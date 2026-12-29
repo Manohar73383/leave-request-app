@@ -2,6 +2,8 @@
 
 Employees apply for leave and claim expenses. A manager approves or rejects them and sees a dashboard.
 
+**[Live demo](https://employee-portal-uuz9.onrender.com)**: log in as `asha` (employee) or `meera` (manager), password `demo123`. The first load can be slow.
+
 **Stack:** SAPUI5 (OpenUI5) · Node.js · Express · SQL (SQLite)
 
 ![Home page](home.png)
@@ -33,7 +35,7 @@ npm install
 npm start
 ```
 
-There is no online demo yet. After `npm start`, open `http://localhost:8080/index.html` on the computer running the app.
+After `npm start`, open `http://localhost:8080/index.html` on the computer running the app.
 
 Demo accounts (password `demo123`):
 
@@ -80,4 +82,4 @@ All routes except login need an `Authorization: Bearer <token>` header.
 - [x] Leave types and balances
 - [x] Manager dashboard
 - [x] Expense claims
-- [ ] Online demo
+- [x] Online demo
