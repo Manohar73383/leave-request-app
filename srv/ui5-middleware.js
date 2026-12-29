@@ -5,6 +5,6 @@ const { createDb } = require("./db");
 
 module.exports = function () {
   const app = express();
-  app.use("/api", createRouter(createDb(process.env.DB_FILE || "leave.db")));
+  app.use("/api", createRouter(createDb(process.env.DB_FILE || "portal.db")));
   return app;
 };

@@ -1,10 +1,17 @@
-# Leave Request App
+# Employee Self-Service Portal
 
-Employees raise leave requests and a manager approves or rejects them.
+Employees apply for leave and a manager approves or rejects it.
 
 **Stack:** SAPUI5 (OpenUI5) · Node.js · Express · SQL (SQLite)
 
-![App screen](screenshot.png)
+![Manager view](screenshot.png)
+
+## Features
+
+- Login with separate employee and manager access
+- Employees see only their own requests
+- Managers see all requests and approve or reject them, but never their own
+- Overlapping requests are refused
 
 ## Run
 
@@ -17,20 +24,41 @@ npm start
 
 Open http://localhost:8080/index.html
 
+Demo accounts (password `demo123`):
+
+| Username | Role |
+|---|---|
+| `asha` | Employee |
+| `ravi` | Employee |
+| `meera` | Manager |
+
 ```bash
 npm test
 ```
 
 ## API
 
+All routes except login need an `Authorization: Bearer <token>` header.
+
 | Method | Path | Purpose |
 |---|---|---|
+| POST | `/api/login` | Get a token |
+| POST | `/api/logout` | End the session |
 | GET | `/api/leaves` | List requests |
-| POST | `/api/leaves` | Create a request |
-| PATCH | `/api/leaves/:id` | Approve or reject a pending request |
+| POST | `/api/leaves` | Apply for leave |
+| PATCH | `/api/leaves/:id` | Approve or reject (manager) |
 
-## Design notes
+## Security notes
 
-- Overlapping requests for the same employee are refused.
-- All SQL uses bound parameters.
-- This is a demo: there is no login, so anyone can approve. SQLite stands in for SAP HANA.
+- Passwords are stored as salted scrypt hashes, session tokens as SHA-256 hashes.
+- Sessions expire after 8 hours. All SQL uses bound parameters.
+- This is a demo: the accounts are public and there is no login rate limit. SQLite stands in for SAP HANA.
+
+## Roadmap
+
+- [x] Login and roles
+- [ ] Side menu and multiple pages
+- [ ] Leave types and balances
+- [ ] Manager dashboard
+- [ ] Expense claims
+- [ ] Online demo

@@ -1,15 +1,45 @@
 const { DatabaseSync } = require("node:sqlite");
+const { hashPassword } = require("./password");
+
+// Demo accounts so the app can be tried straight after cloning.
+const DEMO_USERS = [
+  { username: "asha", name: "Asha", role: "EMPLOYEE" },
+  { username: "ravi", name: "Ravi", role: "EMPLOYEE" },
+  { username: "meera", name: "Meera", role: "MANAGER" }
+];
+const DEMO_PASSWORD = "demo123";
 
 function createDb(file = ":memory:") {
   const db = new DatabaseSync(file);
-  db.exec(`CREATE TABLE IF NOT EXISTS leave_request (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    employee TEXT NOT NULL,
-    from_date TEXT NOT NULL,
-    to_date TEXT NOT NULL,
-    reason TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'PENDING'
-  )`);
+  db.exec(`
+    PRAGMA foreign_keys = ON;
+    CREATE TABLE IF NOT EXISTS user (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      username TEXT NOT NULL UNIQUE,
+      name TEXT NOT NULL,
+      role TEXT NOT NULL CHECK (role IN ('EMPLOYEE', 'MANAGER')),
+      password_hash TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS session (
+      token_hash TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES user(id),
+      expires_at INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS leave_request (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES user(id),
+      from_date TEXT NOT NULL,
+      to_date TEXT NOT NULL,
+      reason TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'PENDING'
+    );
+  `);
+  const insert = db.prepare(
+    "INSERT OR IGNORE INTO user (username, name, role, password_hash) VALUES (?, ?, ?, ?)"
+  );
+  for (const user of DEMO_USERS) {
+    insert.run(user.username, user.name, user.role, hashPassword(DEMO_PASSWORD));
+  }
   return db;
 }
 

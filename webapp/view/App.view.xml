@@ -1,0 +1,65 @@
+<mvc:View height="100%" controllerName="leave.request.controller.App" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+  <App id="app">
+    <Page title="Employee Self-Service Portal">
+      <VBox alignItems="Center" class="sapUiLargeMarginTop">
+        <VBox width="20rem">
+          <Title text="Sign in" level="H2" class="sapUiSmallMarginBottom"/>
+          <Label text="Username" labelFor="username"/>
+          <Input id="username" value="{/login/username}"/>
+          <Label text="Password" labelFor="password"/>
+          <Input id="password" type="Password" value="{/login/password}" submit=".onLogin"/>
+          <Button text="Log in" type="Emphasized" width="100%" press=".onLogin" class="sapUiSmallMarginTop"/>
+        </VBox>
+      </VBox>
+    </Page>
+    <Page id="home" title="Leave Requests">
+      <headerContent>
+        <ObjectStatus text="{/user/name} ({= ${/user/role} === 'MANAGER' ? 'Manager' : 'Employee' })" icon="sap-icon://person-placeholder" class="sapUiSmallMarginEnd"/>
+        <Button text="Log out" icon="sap-icon://log" press=".onLogout"/>
+      </headerContent>
+      <Panel headerText="Apply for leave" class="sapUiSmallMarginBottom">
+        <FlexBox wrap="Wrap" alignItems="End">
+          <VBox class="sapUiSmallMarginEnd">
+            <Label text="From" labelFor="from"/>
+            <DatePicker id="from" value="{/form/from_date}" valueFormat="yyyy-MM-dd" width="12rem"/>
+          </VBox>
+          <VBox class="sapUiSmallMarginEnd">
+            <Label text="To" labelFor="to"/>
+            <DatePicker id="to" value="{/form/to_date}" valueFormat="yyyy-MM-dd" width="12rem"/>
+          </VBox>
+          <VBox class="sapUiSmallMarginEnd">
+            <Label text="Reason" labelFor="reason"/>
+            <Input id="reason" value="{/form/reason}" width="18rem" maxLength="200"/>
+          </VBox>
+          <Button text="Submit" type="Emphasized" press=".onSubmit"/>
+        </FlexBox>
+      </Panel>
+      <Table items="{/leaves}" noDataText="No requests yet">
+        <headerToolbar>
+          <Toolbar>
+            <Title text="{= ${/user/role} === 'MANAGER' ? 'All requests' : 'My requests' }"/>
+          </Toolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="Employee"/></Column>
+          <Column><Text text="Dates"/></Column>
+          <Column><Text text="Status"/></Column>
+          <Column visible="{= ${/user/role} === 'MANAGER' }"><Text text="Action"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <ObjectIdentifier title="{employee}" text="{reason}"/>
+              <Text text="{from_date} to {to_date}"/>
+              <ObjectStatus text="{status}" state="{= ${status} === 'APPROVED' ? 'Success' : ${status} === 'REJECTED' ? 'Error' : 'Warning' }"/>
+              <HBox visible="{= ${status} === 'PENDING' &amp;&amp; ${user_id} !== ${/user/id} }">
+                <Button icon="sap-icon://accept" type="Accept" tooltip="Approve" press=".onDecide('APPROVED', $event)" class="sapUiTinyMarginEnd"/>
+                <Button icon="sap-icon://decline" type="Reject" tooltip="Reject" press=".onDecide('REJECTED', $event)"/>
+              </HBox>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </Page>
+  </App>
+</mvc:View>
