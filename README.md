@@ -4,10 +4,14 @@ Employees apply for leave and a manager approves or rejects it.
 
 **Stack:** SAPUI5 (OpenUI5) · Node.js · Express · SQL (SQLite)
 
+![Home page](home.png)
+
 ![Manager view](screenshot.png)
 
 ## Features
 
+- Side menu with Home, Apply and Requests pages (UI5 routing)
+- Home page with request counts, and status filters on the list
 - Login with separate employee and manager access
 - Employees see only their own requests
 - Managers see all requests and approve or reject them, but never their own
@@ -57,7 +61,7 @@ All routes except login need an `Authorization: Bearer <token>` header.
 ## Roadmap
 
 - [x] Login and roles
-- [ ] Side menu and multiple pages
+- [x] Side menu and multiple pages
 - [ ] Leave types and balances
 - [ ] Manager dashboard
 - [ ] Expense claims

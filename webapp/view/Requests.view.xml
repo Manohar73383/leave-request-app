@@ -1,0 +1,37 @@
+<mvc:View controllerName="leave.request.controller.Requests" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+  <Page title="{= ${/user/role} === 'MANAGER' ? 'All requests' : 'My requests' }">
+    <Table id="table" items="{/leaves}" noDataText="No requests found">
+      <headerToolbar>
+        <Toolbar>
+          <SegmentedButton selectedKey="ALL" selectionChange=".onFilter">
+            <items>
+              <SegmentedButtonItem key="ALL" text="All"/>
+              <SegmentedButtonItem key="PENDING" text="Pending"/>
+              <SegmentedButtonItem key="APPROVED" text="Approved"/>
+              <SegmentedButtonItem key="REJECTED" text="Rejected"/>
+            </items>
+          </SegmentedButton>
+        </Toolbar>
+      </headerToolbar>
+      <columns>
+        <Column><Text text="Employee"/></Column>
+        <Column><Text text="Dates"/></Column>
+        <Column><Text text="Status"/></Column>
+        <Column visible="{= ${/user/role} === 'MANAGER' }"><Text text="Action"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem>
+          <cells>
+            <ObjectIdentifier title="{employee}" text="{reason}"/>
+            <Text text="{from_date} to {to_date}"/>
+            <ObjectStatus text="{status}" state="{= ${status} === 'APPROVED' ? 'Success' : ${status} === 'REJECTED' ? 'Error' : 'Warning' }"/>
+            <HBox visible="{= ${status} === 'PENDING' &amp;&amp; ${user_id} !== ${/user/id} }">
+              <Button icon="sap-icon://accept" type="Accept" tooltip="Approve" press=".onDecide('APPROVED', $event)" class="sapUiTinyMarginEnd"/>
+              <Button icon="sap-icon://decline" type="Reject" tooltip="Reject" press=".onDecide('REJECTED', $event)"/>
+            </HBox>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </Page>
+</mvc:View>

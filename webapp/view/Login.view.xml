@@ -1,0 +1,15 @@
+<mvc:View height="100%" controllerName="leave.request.controller.Login" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+  <Page showHeader="false">
+    <FlexBox height="100%" justifyContent="Center" alignItems="Center">
+      <VBox width="20rem">
+        <Title text="Employee Self-Service Portal" level="H1" class="sapUiSmallMarginBottom"/>
+        <Text text="Sign in to manage your leave" class="sapUiSmallMarginBottom"/>
+        <Label text="Username" labelFor="username"/>
+        <Input id="username" value="{/login/username}"/>
+        <Label text="Password" labelFor="password"/>
+        <Input id="password" type="Password" value="{/login/password}" submit=".onLogin"/>
+        <Button text="Log in" type="Emphasized" width="100%" press=".onLogin" class="sapUiSmallMarginTop"/>
+      </VBox>
+    </FlexBox>
+  </Page>
+</mvc:View>

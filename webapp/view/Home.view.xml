@@ -1,0 +1,16 @@
+<mvc:View controllerName="leave.request.controller.Home" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+  <Page title="Welcome, {/user/name}">
+    <FlexBox wrap="Wrap" class="sapUiSmallMargin">
+      <GenericTile header="Pending" subheader="Waiting for a decision" press=".onOpenRequests" class="sapUiTinyMargin">
+        <TileContent><NumericContent value="{/counts/PENDING}" valueColor="Critical" icon="sap-icon://pending" withMargin="false"/></TileContent>
+      </GenericTile>
+      <GenericTile header="Approved" subheader="Leave requests" press=".onOpenRequests" class="sapUiTinyMargin">
+        <TileContent><NumericContent value="{/counts/APPROVED}" valueColor="Good" icon="sap-icon://accept" withMargin="false"/></TileContent>
+      </GenericTile>
+      <GenericTile header="Rejected" subheader="Leave requests" press=".onOpenRequests" class="sapUiTinyMargin">
+        <TileContent><NumericContent value="{/counts/REJECTED}" valueColor="Error" icon="sap-icon://decline" withMargin="false"/></TileContent>
+      </GenericTile>
+    </FlexBox>
+    <Button text="Apply for leave" type="Emphasized" icon="sap-icon://add" press=".onOpenApply" class="sapUiSmallMarginBegin"/>
+  </Page>
+</mvc:View>

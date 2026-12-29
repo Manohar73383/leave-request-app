@@ -1,0 +1,15 @@
+<mvc:View controllerName="leave.request.controller.Apply" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+  <Page title="Apply for leave">
+    <VBox width="100%" class="sapUiSmallMargin">
+      <VBox width="20rem">
+        <Label text="From" labelFor="from"/>
+        <DatePicker id="from" value="{/form/from_date}" valueFormat="yyyy-MM-dd"/>
+        <Label text="To" labelFor="to"/>
+        <DatePicker id="to" value="{/form/to_date}" valueFormat="yyyy-MM-dd"/>
+        <Label text="Reason" labelFor="reason"/>
+        <TextArea id="reason" value="{/form/reason}" width="100%" rows="3" maxLength="200"/>
+        <Button text="Submit" type="Emphasized" press=".onSubmit" class="sapUiSmallMarginTop"/>
+      </VBox>
+    </VBox>
+  </Page>
+</mvc:View>
